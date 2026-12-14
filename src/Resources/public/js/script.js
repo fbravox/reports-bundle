@@ -12,8 +12,8 @@ App.Estatisticas = {
         });
         // habilitando as opções do gráfico/relatório selecionado
         const selected = document.querySelector(group + ' option:checked');
-        const param = selected.dataset.opcoes;
-        if (param != '') {
+        const param = selected?.dataset.opcoes ?? '';
+        if (param !== '') {
             const opcoes = param.split(',');
             for (var i = 0; i < opcoes.length; i++) {
                 const opcaoDivs = [...document.querySelectorAll(group + ' .' + opcoes[i])];

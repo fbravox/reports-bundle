@@ -14,6 +14,8 @@ declare(strict_types=1);
 namespace Novosga\ReportsBundle\Form;
 
 use DateTime;
+use Novosga\Entity\ServicoInterface;
+use Novosga\Repository\ServicoRepositoryInterface;
 use Novosga\Entity\UsuarioInterface;
 use Novosga\ReportsBundle\Dto\GenerateReportDto;
 use Novosga\ReportsBundle\Helper\Relatorio;
@@ -32,6 +34,7 @@ class ReportType extends AbstractType
 {
     public function __construct(
         private readonly UsuarioRepositoryInterface $usuarioRepository,
+        private readonly ServicoRepositoryInterface $servicoRepository,
         private readonly RouterInterface $router,
         private readonly TranslatorInterface $translator,
     ) {
@@ -59,7 +62,7 @@ class ReportType extends AbstractType
                     new Relatorio(1, $report1, 'servicos_disponiveis_global'),
                     new Relatorio(2, $report2, 'servicos_disponiveis_unidade'),
                     new Relatorio(3, $report3, 'servicos_realizados', 'date-range,user'),
-                    new Relatorio(4, $report4, 'atendimentos_concluidos', 'date-range,user'),
+                    new Relatorio(4, $report4, 'atendimentos_concluidos', 'date-range,user,completed-service'),
                     new Relatorio(5, $report5, 'atendimentos_status', 'date-range,user'),
                     new Relatorio(6, $report6, 'tempo_medio_atendentes', 'date-range'),
                     new Relatorio(7, $report7, 'lotacoes', 'unidade'),
@@ -87,6 +90,16 @@ class ReportType extends AbstractType
                 'choice_label'  => fn (?UsuarioInterface $usuario) => $usuario?->getLogin(),
                 'required' => false,
             ])
+            ->add('servico', ChoiceType::class, [
+                'placeholder' => $this->translator->trans('completed.all_services', [], $domain),
+                'choices' => $this->servicoRepository->findBy(['ativo' => true], ['nome' => 'ASC']),
+                'choice_value' => static fn (?ServicoInterface $servico): string => (string) $servico?->getId(),
+                'choice_label' => static function (ServicoInterface $servico): string {
+                    $mestre = $servico->getMestre();
+                    return $mestre ? $mestre->getNome() . ' / ' . $servico->getNome() : $servico->getNome();
+                },
+                'required' => false,
+            ])
         ;
     }
 
@@ -94,7 +107,7 @@ class ReportType extends AbstractType
     {
         $resolver
             ->setDefaults([
-                'class' => GenerateReportDto::class,
+                'data_class' => GenerateReportDto::class,
                 'method' => 'get',
                 'action' => $this->router->generate('novosga_reports_report'),
                 'attr' => [

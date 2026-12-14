@@ -82,6 +82,16 @@
         <source>label.ticket</source>
         <target>Senha</target>
       </trans-unit>
+      <trans-unit id="completed.service"><source>completed.service</source><target>Serviço ou subserviço</target></trans-unit>
+      <trans-unit id="completed.all_services"><source>completed.all_services</source><target>Todos</target></trans-unit>
+      <trans-unit id="completed.empty"><source>completed.empty</source><target>Nenhum atendimento encontrado para os filtros selecionados.</target></trans-unit>
+      <trans-unit id="completed.total"><source>completed.total</source><target>Total filtrado</target></trans-unit>
+      <trans-unit id="completed.navigation"><source>completed.navigation</source><target>Paginação dos atendimentos concluídos</target></trans-unit>
+      <trans-unit id="completed.previous"><source>completed.previous</source><target>Anterior</target></trans-unit>
+      <trans-unit id="completed.page"><source>completed.page</source><target>Página %page% de %pages%</target></trans-unit>
+      <trans-unit id="completed.next"><source>completed.next</source><target>Próxima</target></trans-unit>
+      <trans-unit id="completed.invalid_dates"><source>completed.invalid_dates</source><target>A data inicial deve ser anterior ou igual à data final.</target></trans-unit>
+      <trans-unit id="completed.invalid_form"><source>completed.invalid_form</source><target>O formulário é inválido.</target></trans-unit>
     </body>
   </file>
 </xliff>

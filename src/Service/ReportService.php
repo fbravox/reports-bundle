@@ -15,6 +15,8 @@ namespace Novosga\ReportsBundle\Service;
 
 use DateTimeInterface;
 use Doctrine\DBAL\Types\Types;
+use Doctrine\ORM\Query\Expr\Join;
+use Novosga\Entity\ServicoInterface;
 use Novosga\Entity\UnidadeInterface;
 use Novosga\Entity\UsuarioInterface;
 use Novosga\Repository\LotacaoRepositoryInterface;
@@ -151,10 +153,11 @@ class ReportService
     /** @return array<string,mixed> */
     public function getAtendimentosConcluidos(
         DateTimeInterface $dataInicial,
-        DateTimeInterface $dataFinal,
+        DateTimeInterface $dataFinalExclusiva,
         UnidadeInterface $unidade,
         UsuarioInterface|int|null $usuario,
         int $page = 1,
+        ?ServicoInterface $servico = null,
     ): array {
         $qb = $this
             ->viewAtendimentoRepository
@@ -169,14 +172,11 @@ class ReportService
             ->where('e.unidade = :unidade')
             ->andWhere('e.status = :status')
             ->andWhere('e.dataChegada >= :dataInicial')
-            ->andWhere('e.dataChegada <= :dataFinal')
+            ->andWhere('e.dataChegada < :dataFinal')
             ->setParameter('status', AtendimentoServiceInterface::ATENDIMENTO_ENCERRADO)
             ->setParameter('dataInicial', $dataInicial, Types::DATETIME_IMMUTABLE)
-            ->setParameter('dataFinal', $dataFinal, Types::DATETIME_IMMUTABLE)
-            ->setParameter('unidade', $unidade)
-            ->orderBy('e.id')
-            ->setMaxResults(self::MAX_RESULTS)
-            ->setFirstResult(max(0, $page - 1) * self::MAX_RESULTS);
+            ->setParameter('dataFinal', $dataFinalExclusiva, Types::DATETIME_IMMUTABLE)
+            ->setParameter('unidade', $unidade);
 
         if ($usuario) {
             $qb
@@ -184,18 +184,37 @@ class ReportService
                 ->setParameter('usuario', $usuario);
         }
 
+        if ($servico !== null) {
+            if ($servico->getMestre() !== null) {
+                // Filter by a performed subservice without hydrating the collection.
+                $qb->innerJoin('e.codificados', 'filtro', Join::WITH, 'filtro.servico = :servico');
+            } else {
+                $qb->andWhere('e.servico = :servico');
+            }
+            $qb->setParameter('servico', $servico);
+        }
+
+        $countQb = clone $qb;
+        $total = (int) $countQb->select('COUNT(DISTINCT e.id)')->getQuery()->getSingleScalarResult();
+        $pagination = ReportPagination::forTotal($total, $page, self::MAX_RESULTS);
+
         $rs = $qb
+            ->distinct()
+            ->orderBy('e.dataChegada', 'ASC')
+            ->addOrderBy('e.id', 'ASC')
+            ->setMaxResults(self::MAX_RESULTS)
+            ->setFirstResult($pagination['offset'])
             ->getQuery()
             ->getResult();
 
-        $dados = [
+        return [
             'timezone' => $unidade->getTimezone(),
             'unidade' => $unidade->getNome(),
             'usuario' => $usuario,
+            'servico' => $servico,
             'atendimentos' => $rs,
+            'pagination' => $pagination,
         ];
-
-        return $dados;
     }
 
     /** @return array<string,mixed> */

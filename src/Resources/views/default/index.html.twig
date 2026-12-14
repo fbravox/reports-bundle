@@ -86,10 +86,14 @@
                     {{ form_row(reportForm.usuario, { label: 'Usuário' }) }}
                 </div>
                 
+                <div class="option completed-service" style="display:none">
+                    {{ form_row(reportForm.servico, { label: 'completed.service'|trans }) }}
+                </div>
+
                 <button type="submit" class="btn btn-primary">
                     {% trans %}Gerar relatório{% endtrans %}
                 </button>
-            {{ form_end(chartForm) }}
+            {{ form_end(reportForm) }}
         </div>
     </div>
 {% endblock %}

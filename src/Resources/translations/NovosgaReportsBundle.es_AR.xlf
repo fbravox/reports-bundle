@@ -101,6 +101,16 @@
         <target>Turno</target>
         
       </trans-unit>
+      <trans-unit id="completed.service"><source>completed.service</source><target>Servicio o subservicio</target></trans-unit>
+      <trans-unit id="completed.all_services"><source>completed.all_services</source><target>Todos</target></trans-unit>
+      <trans-unit id="completed.empty"><source>completed.empty</source><target>No hay turnos para los filtros seleccionados.</target></trans-unit>
+      <trans-unit id="completed.total"><source>completed.total</source><target>Total filtrado</target></trans-unit>
+      <trans-unit id="completed.navigation"><source>completed.navigation</source><target>Paginación de turnos finalizados</target></trans-unit>
+      <trans-unit id="completed.previous"><source>completed.previous</source><target>Anterior</target></trans-unit>
+      <trans-unit id="completed.page"><source>completed.page</source><target>Página %page% de %pages%</target></trans-unit>
+      <trans-unit id="completed.next"><source>completed.next</source><target>Siguiente</target></trans-unit>
+      <trans-unit id="completed.invalid_dates"><source>completed.invalid_dates</source><target>La fecha inicial debe ser anterior o igual a la fecha final.</target></trans-unit>
+      <trans-unit id="completed.invalid_form"><source>completed.invalid_form</source><target>El formulario no es válido.</target></trans-unit>
     </body>
   </file>
 </xliff>

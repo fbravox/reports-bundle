@@ -33,6 +33,7 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Attribute\MapQueryParameter;
+use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
 
 /**
  *
@@ -125,7 +126,7 @@ class DefaultController extends AbstractController
             ->handleRequest($request);
 
         if (!$form->isSubmitted() || !$form->isValid()) {
-            throw new Exception('Formulário inválido');
+            throw new BadRequestHttpException('Formulário inválido.');
         }
 
         $unidade = $this->getUnidade();
@@ -134,6 +135,21 @@ class DefaultController extends AbstractController
         $startDate = $this->localDateToUTC($unidade, $data->startDate ?? $now, '00:00:00');
         $endDate = $this->localDateToUTC($unidade, $data->endDate ?? $now, '23:59:59');
 
+
+        $endExclusive = null;
+        if ($data->report->id === 4) {
+            $localNow = $now->setTimezone($unidade->getDateTimeZone());
+            $startDate = $this->localDateToUTC($unidade, $data->startDate ?? $localNow, '00:00:00');
+            $endExclusive = $this->localDateToUTC($unidade, $data->endDate ?? $localNow, '00:00:00')
+                ->setTimezone($unidade->getDateTimeZone())
+                ->modify('+1 day')
+                ->setTime(0, 0)
+                ->setTimezone(new DateTimeZone('UTC'));
+
+            if ($startDate >= $endExclusive) {
+                throw new BadRequestHttpException('A data inicial deve ser anterior ou igual à data final.');
+            }
+        }
 
         $data->report->dados = match ($data->report->id) {
             1 => $reportService->getServicosDisponiveisGlobal(),
@@ -147,10 +163,11 @@ class DefaultController extends AbstractController
             ),
             4 => $reportService->getAtendimentosConcluidos(
                 $startDate,
-                $endDate,
+                $endExclusive ?? $endDate,
                 $unidade,
                 $data->usuario,
-                $page
+                $page,
+                $data->servico,
             ),
             5 => $reportService->getAtendimentosStatus(
                 $startDate,
@@ -170,6 +187,9 @@ class DefaultController extends AbstractController
             'dataFinal' => $data->endDate,
             'relatorio' => $data->report,
             'page' => $page,
+            'reportQuery' => array_intersect_key($request->query->all(), array_flip([
+                'report', 'startDate', 'endDate', 'usuario', 'servico',
+            ])),
             'template' => "@NovosgaReports/relatorios/{$data->report->arquivo}.html.twig",
         ]);
     }

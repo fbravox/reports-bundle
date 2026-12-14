@@ -6,8 +6,12 @@
         {% if relatorio.dados.usuario %}
             <h4>{{ relatorio.dados.usuario.nomeCompleto }}</h4>
         {% endif %}
+        {% if relatorio.dados.servico %}
+            <p>{{ 'completed.service'|trans }}: {{ relatorio.dados.servico.nome }}</p>
+        {% endif %}
         <p>{% trans with {'%dataInicial%': dataInicial|date('d/m/Y'), '%dataFinal%': dataFinal|date('d/m/Y')} from "app" %}Período de %dataInicial% a %dataFinal%{% endtrans %}</p>
     </div>
+    <div class="table-responsive">
     <table class="table table-bordered table-striped">
         <thead class="thead-light">
             <tr>
@@ -37,14 +41,29 @@
                     <td>{{ a.servico.nome }}</td>
                     <td>{{ a.usuario.login }}</td>
                 </tr>
+            {% else %}
+                <tr><td colspan="10">{{ 'completed.empty'|trans }}</td></tr>
             {% endfor %}
         </tbody>
         <tfoot>
             <tr>
-                <td colspan="9">
-                    <strong>Total: {{ relatorio.dados.atendimentos|length }}</strong>
+                <td colspan="10">
+                    <strong>{{ 'completed.total'|trans }}: {{ relatorio.dados.pagination.total }}</strong>
                 </td>
             </tr>
         </tfoot>
     </table>
+    </div>
+    {% set pagination = relatorio.dados.pagination %}
+    {% if pagination.pages > 1 %}
+        <nav class="d-flex flex-wrap gap-2 align-items-center d-print-none" aria-label="{{ 'completed.navigation'|trans }}">
+            {% if pagination.page > 1 %}
+                <a class="btn btn-outline-secondary" rel="prev" href="{{ path('novosga_reports_report', reportQuery|merge({page: pagination.page - 1})) }}">{{ 'completed.previous'|trans }}</a>
+            {% endif %}
+            <span aria-current="page">{{ 'completed.page'|trans({'%page%': pagination.page, '%pages%': pagination.pages}) }}</span>
+            {% if pagination.page < pagination.pages %}
+                <a class="btn btn-outline-secondary" rel="next" href="{{ path('novosga_reports_report', reportQuery|merge({page: pagination.page + 1})) }}">{{ 'completed.next'|trans }}</a>
+            {% endif %}
+        </nav>
+    {% endif %}
 </div>

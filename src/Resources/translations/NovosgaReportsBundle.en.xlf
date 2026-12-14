@@ -101,6 +101,16 @@
         <target>Password</target>
         
       </trans-unit>
+      <trans-unit id="completed.service"><source>completed.service</source><target>Service or subservice</target></trans-unit>
+      <trans-unit id="completed.all_services"><source>completed.all_services</source><target>All</target></trans-unit>
+      <trans-unit id="completed.empty"><source>completed.empty</source><target>No tickets match the selected filters.</target></trans-unit>
+      <trans-unit id="completed.total"><source>completed.total</source><target>Filtered total</target></trans-unit>
+      <trans-unit id="completed.navigation"><source>completed.navigation</source><target>Completed tickets pagination</target></trans-unit>
+      <trans-unit id="completed.previous"><source>completed.previous</source><target>Previous</target></trans-unit>
+      <trans-unit id="completed.page"><source>completed.page</source><target>Page %page% of %pages%</target></trans-unit>
+      <trans-unit id="completed.next"><source>completed.next</source><target>Next</target></trans-unit>
+      <trans-unit id="completed.invalid_dates"><source>completed.invalid_dates</source><target>Start date must be on or before the end date.</target></trans-unit>
+      <trans-unit id="completed.invalid_form"><source>completed.invalid_form</source><target>The form is invalid.</target></trans-unit>
     </body>
   </file>
 </xliff>

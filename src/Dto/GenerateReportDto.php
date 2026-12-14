@@ -14,6 +14,7 @@ declare(strict_types=1);
 namespace Novosga\ReportsBundle\Dto;
 
 use DateTimeInterface;
+use Novosga\Entity\ServicoInterface;
 use Novosga\Entity\UsuarioInterface;
 use Novosga\ReportsBundle\Helper\Relatorio;
 
@@ -29,6 +30,7 @@ final class GenerateReportDto
         public ?DateTimeInterface $startDate = null,
         public ?DateTimeInterface $endDate = null,
         public ?UsuarioInterface $usuario = null,
+        public ?ServicoInterface $servico = null,
     ) {
     }
 }
