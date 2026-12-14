@@ -111,6 +111,17 @@
       <trans-unit id="completed.next"><source>completed.next</source><target>Next</target></trans-unit>
       <trans-unit id="completed.invalid_dates"><source>completed.invalid_dates</source><target>Start date must be on or before the end date.</target></trans-unit>
       <trans-unit id="completed.invalid_form"><source>completed.invalid_form</source><target>The form is invalid.</target></trans-unit>
+      <trans-unit id="report.productivity"><source>report.productivity</source><target>Individual productivity</target></trans-unit>
+      <trans-unit id="productivity.period"><source>productivity.period</source><target>Period from %start% to %end%</target></trans-unit>
+      <trans-unit id="productivity.attendance_total"><source>productivity.attendance_total</source><target>Completed attendances</target></trans-unit>
+      <trans-unit id="productivity.subservice_note"><source>productivity.subservice_note</source><target>An attendance can include several subservices, including ones from a different service. They are counted separately.</target></trans-unit>
+      <trans-unit id="productivity.service"><source>productivity.service</source><target>Service / Subservice</target></trans-unit>
+      <trans-unit id="productivity.total"><source>productivity.total</source><target>Total</target></trans-unit>
+      <trans-unit id="productivity.pretriage"><source>productivity.pretriage</source><target>Completed pre-triage sessions</target></trans-unit>
+      <trans-unit id="productivity.no_pretriage"><source>productivity.no_pretriage</source><target>No pre-triage sessions match the selected filters.</target></trans-unit>
+      <trans-unit id="productivity.operator"><source>productivity.operator</source><target>Operator</target></trans-unit>
+      <trans-unit id="productivity.share"><source>productivity.share</source><target>Share</target></trans-unit>
+      <trans-unit id="productivity.period_total"><source>productivity.period_total</source><target>Period total</target></trans-unit>
     </body>
   </file>
 </xliff>

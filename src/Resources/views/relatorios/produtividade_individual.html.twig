@@ -1,0 +1,55 @@
+{% trans_default_domain 'NovosgaReportsBundle' %}
+
+{% set dados = relatorio.dados %}
+<div class="container">
+    <div class="header">
+        <h2>{{ dados.unidade }}</h2>
+        {% if dados.usuario %}<h3>{{ dados.usuario.nomeCompleto }}</h3>{% endif %}
+        <p>{{ 'productivity.period'|trans({'%start%': dataInicial|date('d/m/Y', false), '%end%': dataFinal|date('d/m/Y', false)}) }}</p>
+    </div>
+
+    {% if dados.usuario %}
+        <p><strong>{{ 'productivity.attendance_total'|trans }}: {{ dados.total }}</strong></p>
+        <p>{{ 'productivity.subservice_note'|trans }}</p>
+        <div class="table-responsive">
+            <table class="table table-bordered table-striped">
+                <thead><tr><th>{{ 'productivity.service'|trans }}</th><th>{{ 'productivity.total'|trans }}</th></tr></thead>
+                <tbody>
+                    {% for row in dados.rows %}
+                        <tr><th scope="row">{{ row.name }}</th><td>{{ row.total }}</td></tr>
+                        {% for subservice in row.subservices %}
+                            <tr><td class="ps-4">↳ {{ subservice.name }}</td><td>{{ subservice.total }}</td></tr>
+                        {% endfor %}
+                    {% else %}
+                        <tr><td colspan="2">{{ 'completed.empty'|trans }}</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <h3>{{ 'productivity.attendance_total'|trans }}</h3>
+        {% include '@NovosgaReports/relatorios/_produtividade_por_usuario.html.twig' with {
+            summary: {rows: dados.rows, total: dados.total}, empty: 'completed.empty'
+        } only %}
+    {% endif %}
+
+    {% set pagination = dados.pagination %}
+    {% if pagination.pages > 1 %}
+        <nav class="d-flex flex-wrap gap-2 align-items-center d-print-none mb-3" aria-label="{{ relatorio.titulo }}">
+            {% if pagination.page > 1 %}
+                <a class="btn btn-outline-secondary" rel="prev" href="{{ path('novosga_reports_report', reportQuery|merge({page: pagination.page - 1})) }}">{{ 'completed.previous'|trans }}</a>
+            {% endif %}
+            <span aria-current="page">{{ 'completed.page'|trans({'%page%': pagination.page, '%pages%': pagination.pages}) }}</span>
+            {% if pagination.page < pagination.pages %}
+                <a class="btn btn-outline-secondary" rel="next" href="{{ path('novosga_reports_report', reportQuery|merge({page: pagination.page + 1})) }}">{{ 'completed.next'|trans }}</a>
+            {% endif %}
+        </nav>
+    {% endif %}
+
+    {% if dados.pretriage is not null %}
+        <h3>{{ 'productivity.pretriage'|trans }}</h3>
+        {% include '@NovosgaReports/relatorios/_produtividade_por_usuario.html.twig' with {
+            summary: dados.pretriage, empty: 'productivity.no_pretriage'
+        } only %}
+    {% endif %}
+</div>

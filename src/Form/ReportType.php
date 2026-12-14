@@ -54,6 +54,7 @@ class ReportType extends AbstractType
         $report6 = $this->translator->trans('report.avg_time_servicing', [], $domain);
         $report7 = $this->translator->trans('report.lotations', [], $domain);
         $report8 = $this->translator->trans('report.roles', [], $domain);
+        $report9 = $this->translator->trans('report.productivity', [], $domain);
 
         $builder
             ->add('report', ChoiceType::class, [
@@ -67,6 +68,7 @@ class ReportType extends AbstractType
                     new Relatorio(6, $report6, 'tempo_medio_atendentes', 'date-range'),
                     new Relatorio(7, $report7, 'lotacoes', 'unidade'),
                     new Relatorio(8, $report8, 'perfis'),
+                    new Relatorio(9, $report9, 'produtividade_individual', 'date-range,user'),
                 ],
                 'choice_label' => fn (?Relatorio $item) => $item?->titulo,
                 'choice_attr' => fn (?Relatorio $item) => [ 'data-opcoes' => $item?->opcoes ],

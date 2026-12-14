@@ -92,6 +92,17 @@
       <trans-unit id="completed.next"><source>completed.next</source><target>Próxima</target></trans-unit>
       <trans-unit id="completed.invalid_dates"><source>completed.invalid_dates</source><target>A data inicial deve ser anterior ou igual à data final.</target></trans-unit>
       <trans-unit id="completed.invalid_form"><source>completed.invalid_form</source><target>O formulário é inválido.</target></trans-unit>
+      <trans-unit id="report.productivity"><source>report.productivity</source><target>Produtividade individual</target></trans-unit>
+      <trans-unit id="productivity.period"><source>productivity.period</source><target>Período de %start% a %end%</target></trans-unit>
+      <trans-unit id="productivity.attendance_total"><source>productivity.attendance_total</source><target>Atendimentos concluídos</target></trans-unit>
+      <trans-unit id="productivity.subservice_note"><source>productivity.subservice_note</source><target>Um atendimento pode incluir vários subserviços, inclusive de outro serviço. Eles são contados separadamente.</target></trans-unit>
+      <trans-unit id="productivity.service"><source>productivity.service</source><target>Serviço / Subserviço</target></trans-unit>
+      <trans-unit id="productivity.total"><source>productivity.total</source><target>Total</target></trans-unit>
+      <trans-unit id="productivity.pretriage"><source>productivity.pretriage</source><target>Pré-triagens finalizadas</target></trans-unit>
+      <trans-unit id="productivity.no_pretriage"><source>productivity.no_pretriage</source><target>Nenhuma pré-triagem encontrada para os filtros selecionados.</target></trans-unit>
+      <trans-unit id="productivity.operator"><source>productivity.operator</source><target>Atendente</target></trans-unit>
+      <trans-unit id="productivity.share"><source>productivity.share</source><target>Percentual</target></trans-unit>
+      <trans-unit id="productivity.period_total"><source>productivity.period_total</source><target>Total do período</target></trans-unit>
     </body>
   </file>
 </xliff>

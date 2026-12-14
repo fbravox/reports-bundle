@@ -111,6 +111,17 @@
       <trans-unit id="completed.next"><source>completed.next</source><target>Siguiente</target></trans-unit>
       <trans-unit id="completed.invalid_dates"><source>completed.invalid_dates</source><target>La fecha inicial debe ser anterior o igual a la fecha final.</target></trans-unit>
       <trans-unit id="completed.invalid_form"><source>completed.invalid_form</source><target>El formulario no es válido.</target></trans-unit>
+      <trans-unit id="report.productivity"><source>report.productivity</source><target>Productividad individual</target></trans-unit>
+      <trans-unit id="productivity.period"><source>productivity.period</source><target>Período del %start% al %end%</target></trans-unit>
+      <trans-unit id="productivity.attendance_total"><source>productivity.attendance_total</source><target>Atenciones finalizadas</target></trans-unit>
+      <trans-unit id="productivity.subservice_note"><source>productivity.subservice_note</source><target>Una atención puede incluir varios subservicios, incluso de otro servicio. Se cuentan por separado.</target></trans-unit>
+      <trans-unit id="productivity.service"><source>productivity.service</source><target>Servicio / Subservicio</target></trans-unit>
+      <trans-unit id="productivity.total"><source>productivity.total</source><target>Total</target></trans-unit>
+      <trans-unit id="productivity.pretriage"><source>productivity.pretriage</source><target>Sesiones de pretriaje finalizadas</target></trans-unit>
+      <trans-unit id="productivity.no_pretriage"><source>productivity.no_pretriage</source><target>No hay sesiones de pretriaje para los filtros seleccionados.</target></trans-unit>
+      <trans-unit id="productivity.operator"><source>productivity.operator</source><target>Operador</target></trans-unit>
+      <trans-unit id="productivity.share"><source>productivity.share</source><target>Porcentaje</target></trans-unit>
+      <trans-unit id="productivity.period_total"><source>productivity.period_total</source><target>Total del período</target></trans-unit>
     </body>
   </file>
 </xliff>

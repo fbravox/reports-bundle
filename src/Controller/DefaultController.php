@@ -22,13 +22,16 @@ use Novosga\Entity\UsuarioInterface;
 use Novosga\Http\Envelope;
 use Novosga\ReportsBundle\Dto\GenerateChartDto;
 use Novosga\ReportsBundle\Dto\GenerateReportDto;
+use Novosga\ReportsBundle\Event\ProductivityReport;
 use Novosga\ReportsBundle\Form\ChartType;
 use Novosga\ReportsBundle\Form\ReportType;
 use Novosga\ReportsBundle\Service\ChartService;
+use Novosga\ReportsBundle\Service\ProductivityService;
 use Novosga\ReportsBundle\Service\ReportService;
 use Novosga\Service\AtendimentoServiceInterface;
 use Psr\Clock\ClockInterface;
 use Symfony\Component\Routing\Attribute\Route;
+use Symfony\Contracts\EventDispatcher\EventDispatcherInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -118,6 +121,8 @@ class DefaultController extends AbstractController
         Request $request,
         ClockInterface $clock,
         ReportService $reportService,
+        ProductivityService $productivityService,
+        EventDispatcherInterface $events,
         #[MapQueryParameter] int $page = 1,
     ): Response {
         $data = new GenerateReportDto();
@@ -137,7 +142,7 @@ class DefaultController extends AbstractController
 
 
         $endExclusive = null;
-        if ($data->report->id === 4) {
+        if (in_array($data->report->id, [4, 9], true)) {
             $localNow = $now->setTimezone($unidade->getDateTimeZone());
             $startDate = $this->localDateToUTC($unidade, $data->startDate ?? $localNow, '00:00:00');
             $endExclusive = $this->localDateToUTC($unidade, $data->endDate ?? $localNow, '00:00:00')
@@ -179,12 +184,27 @@ class DefaultController extends AbstractController
             6 => $reportService->getTempoMedioAtendentes($startDate, $endDate, $unidade, $page),
             7 => $reportService->getLotacoes($unidade, $page),
             8 => $reportService->getPerfis(),
+            9 => $productivityService->report(
+                $unidade,
+                $data->usuario,
+                $startDate,
+                $endExclusive ?? $endDate,
+                $page,
+            ),
             default => []
         };
 
+        if ($data->report->id === 9) {
+            $event = new ProductivityReport($unidade, $data->usuario, $startDate, $endExclusive ?? $endDate);
+            $events->dispatch($event);
+            $data->report->dados['pretriage'] = $event->pretriageRows === null
+                ? null
+                : ProductivityService::operatorSummary($event->pretriageRows);
+        }
+
         return $this->render("@NovosgaReports/default/relatorio.html.twig", [
-            'dataInicial' => $data->startDate,
-            'dataFinal' => $data->endDate,
+            'dataInicial' => $data->startDate ?? $localNow ?? $now,
+            'dataFinal' => $data->endDate ?? $localNow ?? $now,
             'relatorio' => $data->report,
             'page' => $page,
             'reportQuery' => array_intersect_key($request->query->all(), array_flip([

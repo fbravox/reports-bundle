@@ -1,0 +1,27 @@
+{% trans_default_domain 'NovosgaReportsBundle' %}
+
+<div class="table-responsive">
+    <table class="table table-bordered table-striped">
+        <thead><tr>
+            <th>{{ 'productivity.operator'|trans }}</th>
+            <th>{{ 'productivity.total'|trans }}</th>
+            <th>{{ 'productivity.share'|trans }}</th>
+        </tr></thead>
+        <tbody>
+            {% for row in summary.rows %}
+                <tr>
+                    <th scope="row">{{ row.nome }} {{ row.sobrenome }} <small class="text-muted">({{ row.login }})</small></th>
+                    <td>{{ row.total }}</td>
+                    <td>{{ row.percentage|number_format(1) }}%</td>
+                </tr>
+            {% else %}
+                <tr><td colspan="3">{{ empty|trans }}</td></tr>
+            {% endfor %}
+        </tbody>
+        <tfoot><tr>
+            <th scope="row">{{ 'productivity.period_total'|trans }}</th>
+            <td>{{ summary.total }}</td>
+            <td>{{ (summary.total > 0 ? 100 : 0)|number_format(1) }}%</td>
+        </tr></tfoot>
+    </table>
+</div>
