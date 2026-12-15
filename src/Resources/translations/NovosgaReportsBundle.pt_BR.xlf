@@ -103,6 +103,15 @@
       <trans-unit id="productivity.operator"><source>productivity.operator</source><target>Atendente</target></trans-unit>
       <trans-unit id="productivity.share"><source>productivity.share</source><target>Percentual</target></trans-unit>
       <trans-unit id="productivity.period_total"><source>productivity.period_total</source><target>Total do período</target></trans-unit>
+      <trans-unit id="comparison.title"><source>comparison.title</source><target>Pré-triagens e atendimentos por período</target></trans-unit>
+      <trans-unit id="comparison.attendance"><source>comparison.attendance</source><target>Atendimentos concluídos</target></trans-unit>
+      <trans-unit id="comparison.pretriage"><source>comparison.pretriage</source><target>Pré-triagens finalizadas</target></trans-unit>
+      <trans-unit id="comparison.note"><source>comparison.note</source><target>Os atendimentos são contados pela data de chegada e as pré-triagens pela data de início, no horário da unidade. As duas séries são independentes: não mostram quantas pré-triagens viraram atendimento.</target></trans-unit>
+      <trans-unit id="comparison.unavailable"><source>comparison.unavailable</source><target>A contagem de pré-triagens não está disponível nesta instalação.</target></trans-unit>
+      <trans-unit id="comparison.period"><source>comparison.period</source><target>Período</target></trans-unit>
+      <trans-unit id="comparison.values"><source>comparison.values</source><target>Ver valores do gráfico</target></trans-unit>
+      <trans-unit id="comparison.error"><source>comparison.error</source><target>Não foi possível gerar o gráfico. Tente novamente.</target></trans-unit>
+      <trans-unit id="comparison.range_too_long"><source>comparison.range_too_long</source><target>Selecione um período de até 120 meses.</target></trans-unit>
     </body>
   </file>
 </xliff>

@@ -10,6 +10,16 @@ body>section {
     padding: 20px 0;
 }
 
+.comparison-scroll {
+    overflow-x: auto;
+    max-width: 100%;
+}
+
+.comparison-canvas {
+    position: relative;
+    height: 340px;
+}
+
 .chart-title {
     padding: 20px 0 10px 0;
 }

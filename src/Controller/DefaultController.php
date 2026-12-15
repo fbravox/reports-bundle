@@ -16,22 +16,26 @@ namespace Novosga\ReportsBundle\Controller;
 use DateTimeImmutable;
 use DateTimeInterface;
 use DateTimeZone;
-use Exception;
+use InvalidArgumentException;
 use Novosga\Entity\UnidadeInterface;
 use Novosga\Entity\UsuarioInterface;
 use Novosga\Http\Envelope;
 use Novosga\ReportsBundle\Dto\GenerateChartDto;
 use Novosga\ReportsBundle\Dto\GenerateReportDto;
+use Novosga\ReportsBundle\Event\PreTriageComparison;
 use Novosga\ReportsBundle\Event\ProductivityReport;
 use Novosga\ReportsBundle\Form\ChartType;
 use Novosga\ReportsBundle\Form\ReportType;
+use Novosga\ReportsBundle\NovosgaReportsBundle;
 use Novosga\ReportsBundle\Service\ChartService;
+use Novosga\ReportsBundle\Service\ComparisonPeriod;
 use Novosga\ReportsBundle\Service\ProductivityService;
 use Novosga\ReportsBundle\Service\ReportService;
 use Novosga\Service\AtendimentoServiceInterface;
 use Psr\Clock\ClockInterface;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Contracts\EventDispatcher\EventDispatcherInterface;
+use Symfony\Contracts\Translation\TranslatorInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -65,6 +69,8 @@ class DefaultController extends AbstractController
         ClockInterface $clock,
         AtendimentoServiceInterface $atendimentoService,
         ChartService $chartService,
+        EventDispatcherInterface $events,
+        TranslatorInterface $translator,
     ): Response {
         $data = new GenerateChartDto();
         $form = $this
@@ -72,10 +78,47 @@ class DefaultController extends AbstractController
             ->handleRequest($request);
 
         if (!$form->isSubmitted() || !$form->isValid()) {
-            throw new Exception('Formulário inválido');
+            return $this->json(['message' => $translator->trans('completed.invalid_form', [], NovosgaReportsBundle::getDomain())], 400);
         }
 
         $unidade = $this->getUnidade();
+        if ($data->chart->id === 4) {
+            $domain = NovosgaReportsBundle::getDomain();
+            try {
+                $period = ComparisonPeriod::fromDates($data->startDate, $data->endDate, $unidade->getDateTimeZone());
+            } catch (InvalidArgumentException $ex) {
+                $key = $ex->getMessage() === 'range_too_long' ? 'comparison.range_too_long' : 'completed.invalid_dates';
+
+                return $this->json(['message' => $translator->trans($key, [], $domain)], 400);
+            }
+            $event = new PreTriageComparison($unidade, $data->usuario, $period);
+            $events->dispatch($event);
+            $datasets = [[
+                'label' => $translator->trans('comparison.attendance', [], $domain),
+                'data' => $chartService->getCompletedByPeriod($period, $unidade, $data->usuario),
+            ]];
+            if ($event->counts !== null) {
+                $datasets[] = [
+                    'label' => $translator->trans('comparison.pretriage', [], $domain),
+                    'data' => $event->counts,
+                ];
+            }
+            $data->chart->dados = [
+                'labels' => array_column($period->buckets, 'label'),
+                'datasets' => $datasets,
+                'note' => $translator->trans('comparison.note', [], $domain),
+                'unavailable' => $event->counts === null ? $translator->trans('comparison.unavailable', [], $domain) : null,
+                'periodLabel' => $translator->trans('comparison.period', [], $domain),
+                'valuesLabel' => $translator->trans('comparison.values', [], $domain),
+                'totalLabel' => $translator->trans('productivity.total', [], $domain),
+            ];
+
+            return $this->json(new Envelope(
+                timezone: $unidade->getDateTimeZone(),
+                data: $data->chart->jsonSerialize(),
+            ));
+        }
+
         // convert local date time (unit timezone) to UTC
         $now = $clock->now();
         $startDate = $this->localDateToUTC($unidade, $data->startDate ?? $now, '00:00:00');

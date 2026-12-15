@@ -16,6 +16,7 @@ services:
 
     Novosga\ReportsBundle\Service\:
         resource: '../../Service'
+        exclude: '../../Service/ComparisonPeriod.php'
 
     Novosga\ReportsBundle\Form\:
         resource: '../../Form'

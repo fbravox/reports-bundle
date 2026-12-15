@@ -35,6 +35,25 @@ class ChartService
     ) {
     }
 
+    /** @return list<int> */
+    public function getCompletedByPeriod(
+        ComparisonPeriod $period,
+        UnidadeInterface $unit,
+        ?UsuarioInterface $user,
+    ): array {
+        $qb = $this->viewAtendimentoRepository->createQueryBuilder('a')
+            ->where('a.unidade = :unit')
+            ->andWhere('a.status = :status')
+            ->setParameter('unit', $unit)
+            ->setParameter('status', AtendimentoServiceInterface::ATENDIMENTO_ENCERRADO);
+
+        if ($user !== null) {
+            $qb->andWhere('a.usuario = :user')->setParameter('user', $user);
+        }
+
+        return ComparisonCounts::grouped($qb, 'a.dataChegada', $period);
+    }
+
     /**
      * @param string[] $situacoes
      * @return array<string,mixed>

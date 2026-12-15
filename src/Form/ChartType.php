@@ -45,6 +45,8 @@ class ChartType extends AbstractType
         $chart2 = $this->translator->trans('chart.servicing_by_service', [], $domain);
         $chart3 = $this->translator->trans('chart.avg_servicing_time', [], $domain);
 
+        $chart4 = $this->translator->trans('comparison.title', [], $domain);
+
         $builder
             ->add('chart', ChoiceType::class, [
                 'placeholder' => 'Selecione',
@@ -52,6 +54,7 @@ class ChartType extends AbstractType
                     new Grafico(1, $chart1, 'pie', 'date-range'),
                     new Grafico(2, $chart2, 'pie', 'date-range'),
                     new Grafico(3, $chart3, 'bar', 'date-range'),
+                    new Grafico(4, $chart4, 'comparison-bar', 'date-range,user'),
                 ],
                 'choice_label' => fn (?Grafico $item) => $item?->titulo,
                 'constraints' => [

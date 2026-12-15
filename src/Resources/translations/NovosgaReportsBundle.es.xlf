@@ -122,6 +122,15 @@
       <trans-unit id="productivity.operator"><source>productivity.operator</source><target>Operador</target></trans-unit>
       <trans-unit id="productivity.share"><source>productivity.share</source><target>Porcentaje</target></trans-unit>
       <trans-unit id="productivity.period_total"><source>productivity.period_total</source><target>Total del período</target></trans-unit>
+      <trans-unit id="comparison.title"><source>comparison.title</source><target>Pretriaje y atenciones por período</target></trans-unit>
+      <trans-unit id="comparison.attendance"><source>comparison.attendance</source><target>Atenciones finalizadas</target></trans-unit>
+      <trans-unit id="comparison.pretriage"><source>comparison.pretriage</source><target>Sesiones de pretriaje finalizadas</target></trans-unit>
+      <trans-unit id="comparison.note"><source>comparison.note</source><target>Las atenciones se cuentan por fecha de llegada y las sesiones de pretriaje por fecha de inicio, en la zona horaria de la unidad. Las series son independientes y no muestran conversiones.</target></trans-unit>
+      <trans-unit id="comparison.unavailable"><source>comparison.unavailable</source><target>El recuento de pretriaje no está disponible en esta instalación.</target></trans-unit>
+      <trans-unit id="comparison.period"><source>comparison.period</source><target>Período</target></trans-unit>
+      <trans-unit id="comparison.values"><source>comparison.values</source><target>Ver valores del gráfico</target></trans-unit>
+      <trans-unit id="comparison.error"><source>comparison.error</source><target>No se pudo generar el gráfico. Inténtelo de nuevo.</target></trans-unit>
+      <trans-unit id="comparison.range_too_long"><source>comparison.range_too_long</source><target>Seleccione un intervalo de hasta 120 meses.</target></trans-unit>
     </body>
   </file>
 </xliff>

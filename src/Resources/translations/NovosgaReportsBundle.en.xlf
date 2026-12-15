@@ -122,6 +122,15 @@
       <trans-unit id="productivity.operator"><source>productivity.operator</source><target>Operator</target></trans-unit>
       <trans-unit id="productivity.share"><source>productivity.share</source><target>Share</target></trans-unit>
       <trans-unit id="productivity.period_total"><source>productivity.period_total</source><target>Period total</target></trans-unit>
+      <trans-unit id="comparison.title"><source>comparison.title</source><target>Pre-triage and attendances by period</target></trans-unit>
+      <trans-unit id="comparison.attendance"><source>comparison.attendance</source><target>Completed attendances</target></trans-unit>
+      <trans-unit id="comparison.pretriage"><source>comparison.pretriage</source><target>Completed pre-triage sessions</target></trans-unit>
+      <trans-unit id="comparison.note"><source>comparison.note</source><target>Attendances are counted by arrival date and pre-triage sessions by start date, in the unit’s time zone. The series are independent and do not show conversions.</target></trans-unit>
+      <trans-unit id="comparison.unavailable"><source>comparison.unavailable</source><target>Pre-triage counts are not available on this installation.</target></trans-unit>
+      <trans-unit id="comparison.period"><source>comparison.period</source><target>Period</target></trans-unit>
+      <trans-unit id="comparison.values"><source>comparison.values</source><target>View chart values</target></trans-unit>
+      <trans-unit id="comparison.error"><source>comparison.error</source><target>The chart could not be generated. Try again.</target></trans-unit>
+      <trans-unit id="comparison.range_too_long"><source>comparison.range_too_long</source><target>Select a range of up to 120 months.</target></trans-unit>
     </body>
   </file>
 </xliff>
